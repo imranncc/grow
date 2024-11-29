@@ -1,0 +1,45 @@
+"""Run with Python and Playwright against an installed Chrome."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+
+url = Path(__file__).with_name("index.html").resolve().as_uri()
+with sync_playwright() as engine:
+    browser = engine.chromium.launch(channel="chrome")
+    page = browser.new_page()
+    errors, network = [], []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("request", lambda request: network.append(request.url)
+            if not request.url.startswith("file:") else None)
+    cards = page.locator("article h3")
+    rent = page.locator("[name=rent]")
+    land = page.locator("[name=land]")
+    submit = page.get_by_text("Show homes")
+    for width in [1280, 375]:
+        page.set_viewport_size({"width": width, "height": 850})
+        page.goto(url)
+        expect(cards).to_have_text(["Reed Cottage", "Flax House", "Finch Hill",
+                                    "Alder Fold", "Birch Bend", "Clover Hollow"])
+        assert page.evaluate("document.body.scrollWidth <= innerWidth")
+        rent.select_option("2000")
+        land.select_option("5")
+        submit.click()
+        expect(cards).to_have_text(["Alder Fold"])
+        page.get_by_text("Alder Fold").press("Enter")
+        expect(page.locator("article p")).to_contain_text("greenhouse")
+        page.reload()
+        expect(page.locator("article p")).to_contain_text("greenhouse")
+        page.get_by_text("Back to results").click()
+        expect(page.locator("article h3 a")).to_have_text("Alder Fold")
+        expect(cards).to_have_text(["Alder Fold"])
+        rent.select_option("1500")
+        submit.click()
+        expect(page.locator("#results h2")).to_contain_text("No homes")
+        page.get_by_text("Reset").click()
+        expect(cards).to_have_count(6)
+        page.goto(url + "#home=%3Cimg%20src=x%3E&rent=-1")
+        expect(page.locator("#results h2")).to_contain_text("unavailable")
+        expect(page.locator("img")).to_have_count(0)
+        expect(rent).to_have_value("")
+        print(width, "browse passed")
+    assert not errors and not network, (errors, network)
+    browser.close()
