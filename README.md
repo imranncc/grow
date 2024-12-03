@@ -13,3 +13,7 @@ Choose $2,000 and 5 acres, then **Show homes**. Open Alder Fold, reload and retu
 ## Verify
 
 With Python 3, the Playwright Python package and Google Chrome installed, run `python3 -B check.py`. The script opens a temporary headless profile and checks wide and narrow layouts, navigation, boundaries and unexpected network requests. If the page is blank, check that both scripts sit beside the HTML file and local scripts are allowed. Restore the complete folder together if a file is missing.
+
+## Compare across searches
+
+Below the results, choose Reed Cottage first and Alder Fold second. Alder costs $550 more each month and adds three acres. Reverse the choices to check the direction. [compare.js](compare.js) compares the full inventory even when filters hide a home. Reloading clears the pair.

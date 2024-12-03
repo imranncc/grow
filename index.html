@@ -13,8 +13,17 @@
 <button>Show homes</button><a href="#">Reset</a>
 </form>
 <section id="results" aria-label="Available homes"></section>
+<section aria-labelledby="compare">
+<h2 id="compare">Compare any two homes</h2>
+<div class="pair">
+<label>First home<select id="first" autocomplete="off"></select></label>
+<label>Second home<select id="second" autocomplete="off"></select></label>
+</div>
+<output for="first second"></output>
+</section>
 <noscript>Enable JavaScript to browse the sample homes.</noscript>
 </main>
 <script src="homes.js"></script>
 <script src="browse.js"></script>
+<script src="compare.js"></script>
 </html>

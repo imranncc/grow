@@ -18,3 +18,5 @@ article {background:white;border:1px solid #dce1d6;border-radius:16px;overflow:h
 article div {padding:1.25rem}
 svg {display:block;width:100%}
 :focus-visible {outline:3px solid #b7552b;outline-offset:3px}
+.pair {display:flex;gap:1rem;flex-wrap:wrap}
+output {display:block;margin-top:1rem;background:#e8eddf;border-radius:12px;padding:1.25rem}
